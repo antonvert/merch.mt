@@ -38,6 +38,9 @@ jobs:
         run: npm run check
 
 
+      - name: Verify unified SWARM sender and GA4 lead events
+        run: node scripts/check-lead-events.mjs
+
       - name: Deploy to Cloudflare Workers
         if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         run: npx wrangler deploy
